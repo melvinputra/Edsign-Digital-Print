@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk - EdSign Printing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e4e4e7; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4d4d8; }
+
+        /* Fade Up Animation Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Filter horizontal scroll */
+        .filter-scroll {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .filter-scroll::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-zinc-600 antialiased selection:bg-orange-100 selection:text-orange-600">
+
+    <!-- Navbar: Floating Glass Style -->
+    <nav class="fixed top-0 inset-x-0 z-50 flex justify-center pt-6 px-4">
+        <div class="w-full max-w-4xl bg-white/80 backdrop-blur-xl border border-zinc-200/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-full pl-6 pr-2 py-2 flex items-center justify-between transition-all duration-300">
+            <!-- Brand -->
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="flex items-center gap-2 text-zinc-900">
+                    <img src="images/logo-edsign-ks.png" alt="EdSign Logo" class="h-8 w-8 rounded-lg">
+                    <span class="font-bold tracking-tight text-lg">EdSign.</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-500">
+                <a href="index.html#about" class="hover:text-zinc-900 transition-colors">About</a>
+                <a href="index.html#services" class="hover:text-zinc-900 transition-colors">Layanan</a>
+                <a href="katalog.html" class="text-orange-600 font-semibold">Katalog</a>
+                <a href="index.html#dokumentasi" class="hover:text-zinc-900 transition-colors">Dokumentasi</a>
+                <a href="index.html#brand" class="hover:text-zinc-900 transition-colors">Brand</a>
+                <a href="index.html#process" class="hover:text-zinc-900 transition-colors">Cara Order</a>
+            </div>
+
+            <!-- Mobile & Desktop Actions -->
+            <div class="flex items-center gap-2">
+                <!-- CTA Button (Hidden on mobile) -->
+                <a href="https://wa.me/6281316165756" class="hidden sm:flex items-center gap-2 px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium rounded-full transition-all shadow-lg shadow-zinc-200">
+                    <iconify-icon icon="fa6-brands:whatsapp" width="14"></iconify-icon>
+                    <span>Hubungi Kami</span>
+                </a>
+
+                <!-- Hamburger Menu Button (Mobile Only) -->
+                <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-900 transition-colors">
+                    <iconify-icon icon="solar:hamburger-menu-linear" width="20"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 hidden">
+        <div class="absolute inset-0 bg-zinc-900/50 backdrop-blur-sm" id="mobile-menu-backdrop"></div>
+        <div class="absolute top-24 right-4 left-4 bg-white rounded-3xl shadow-2xl border border-zinc-200 overflow-hidden transform transition-all">
+            <div class="p-6">
+                <nav class="flex flex-col gap-1">
+                    <a href="index.html#about" class="mobile-menu-link px-4 py-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 hover:text-orange-600 rounded-xl transition-colors">About</a>
+                    <a href="index.html#services" class="mobile-menu-link px-4 py-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 hover:text-orange-600 rounded-xl transition-colors">Layanan</a>
+                    <a href="katalog.html" class="mobile-menu-link px-4 py-3 text-sm font-semibold text-orange-600 bg-orange-50 rounded-xl">Katalog</a>
+                    <a href="index.html#dokumentasi" class="mobile-menu-link px-4 py-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 hover:text-orange-600 rounded-xl transition-colors">Dokumentasi</a>
+                    <a href="index.html#brand" class="mobile-menu-link px-4 py-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 hover:text-orange-600 rounded-xl transition-colors">Brand</a>
+                    <a href="index.html#process" class="mobile-menu-link px-4 py-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 hover:text-orange-600 rounded-xl transition-colors">Cara Order</a>
+                </nav>
+                <div class="mt-4 pt-4 border-t border-zinc-100">
+                    <a href="https://wa.me/6281316165756" class="flex items-center justify-center gap-2 w-full px-5 py-3 bg-orange-600 hover:bg-orange-700 text-white text-sm font-medium rounded-xl transition-all shadow-lg shadow-orange-600/20">
+                        <iconify-icon icon="fa6-brands:whatsapp" width="18"></iconify-icon>
+                        <span>Hubungi Kami</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="relative pt-40 pb-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <!-- Badge / Label -->
+            <div class="reveal text-center mb-4">
+                <span class="text-xs font-bold text-orange-600 uppercase tracking-wider">KATALOG LAYANAN</span>
+            </div>
+            
+            <!-- Title -->
+            <h1 class="reveal delay-75 text-4xl md:text-5xl font-semibold text-zinc-900 tracking-tight text-center mb-4">
+                Semua Layanan EdSign
+            </h1>
+            
+            <!-- Description -->
+            <p class="reveal delay-100 text-center text-zinc-500 text-base max-w-2xl mx-auto">
+                Jelajahi seluruh layanan percetakan dan digital printing profesional dari EdSign.
+            </p>
+        </div>
+    </section>
+
+    
+
+    <!-- Products Grid -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div id="products-container" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                
+                <!-- PRINT DIGITAL A3+ -->
+                <div class="product-card group relative cursor-pointer reveal" data-category="digital-a3"
+                     data-name="Cetak ART PAPER A3+ 260gram" 
+                     data-icon="solar:document-add-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/artpaper.jpeg" alt="Print A3+ Art Paper" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Cetak ART PAPER A3+ 260gram</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 5.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-75" 
+                     data-name="Tripod Murah, Tripod Banner 2 Sisi" 
+                     data-icon="solar:gallery-minimalistic-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.04.jpeg" alt="Print A3+ Glossy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Tripod Murah, Tripod Banner 2 Sisi</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 180.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-100" data-category="digital-a3"
+                     data-name="Print Roll Up Banner" 
+                     data-icon="solar:document-text-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.05.jpeg" alt="Print A3+ Matte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Print Roll Up Banner</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 195.000 - 225.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-150" data-category="digital-a3"
+                     data-name="Sticker Vinyl A3+" 
+                     data-icon="solar:gallery-favourite-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.06.jpeg" alt="Poster A3+" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Sticker Vinyl A3+</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 6.000 - 12.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRINT OUTDOOR -->
+                <div class="product-card group relative cursor-pointer reveal" data-category="outdoor"
+                     data-name="Cetak X-Banner" 
+                     data-icon="solar:flag-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.07.jpeg" alt="Banner Flexi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Cetak X-Banner</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 85.000 - 130.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-75" data-category="outdoor"
+                     data-name="Paper Bag / Tas Kertas" 
+                     data-icon="solar:flag-2-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.08.jpeg" alt="Spanduk" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Paper Bag / Tas Kertas</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 6.000 - 7.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-100" data-category="outdoor"
+                     data-name="Cetak ID Card" 
+                     data-icon="solar:monitor-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.09.jpeg" alt="Baliho" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Cetak ID Card</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 9.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-150" data-category="outdoor"
+                     data-name="Cetak Medali Untuk Kelulusan" 
+                     data-icon="solar:roll-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.10.jpeg" alt="X-Banner" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Cetak Medali Untuk Kelulusan</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 5.000 - 13.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRINT INDOOR -->
+                <div class="product-card group relative cursor-pointer reveal" data-category="indoor"
+                     data-name="MINI BANNER Bisa Custom Foto" 
+                     data-icon="solar:gallery-wide-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.04 (1).jpeg" alt="Poster Indoor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">MINI BANNER Bisa Custom Foto</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900"> Rp 35.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-75" data-category="indoor"
+                     data-name="Sticker Label Thankyou Custom" 
+                     data-icon="solar:sticker-circle-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.05 (1).jpeg" alt="Sticker Indoor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Sticker Label Thankyou Custom</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 12.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-100" data-category="indoor"
+                     data-name="Cetak Stiker Chromo A3+" 
+                     data-icon="solar:camera-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.05 (2).jpeg" alt="Photo Paper" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Cetak Stiker Chromo A3+</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 9.700</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-150" data-category="indoor"
+                     data-name="Stiker Transparan Premium A3+" 
+                     data-icon="solar:window-frame-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.05 (3).jpeg" alt="Backdrop Indoor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Stiker Transparan Premium A3+</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 14.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEDIA CETAK -->
+                <div class="product-card group relative cursor-pointer reveal" data-category="media-cetak"
+                     data-name="Cetak / Print Spanduk murah / Banner Flexy 340gr" 
+                     data-icon="solar:file-text-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.05 (4).jpeg" alt="Brosur" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Cetak / Print Spanduk murah / Banner Flexy 340gr</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 17.000 - 45.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-75" data-category="media-cetak"
+                     data-name="Jasa desain logo, sertifikat, banner, undangan, kalender, flyer" 
+                     data-icon="solar:document-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.06 (1).jpeg" alt="Flyer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Jasa desain logo, sertifikat, banner, undangan, kalender, flyer</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 10.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-100" data-category="media-cetak"
+                     data-name="CUSTOM Shipping Card / Stiker Pengiriman" 
+                     data-icon="solar:card-reciept-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.06 (2).jpeg" alt="Kartu Nama" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">CUSTOM Shipping Card / Stiker Pengiriman</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 800</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-150" data-category="media-cetak"
+                     data-name="Door frame water tank plus ceak" 
+                     data-icon="solar:book-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.06 (3).jpeg" alt="Booklet" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Door frame water tank plus ceak.</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 120.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal" data-category="media-cetak"
+                     data-name="Cetak Stiker One Way Vision" 
+                     data-icon="solar:calendar-mark-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.07 (1).jpeg" alt="Kalender" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Cetak Stiker One Way Vision</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 20.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ALAT CETAK -->
+                <div class="product-card group relative cursor-pointer reveal delay-75" data-category="alat-cetak"
+                     data-name="Nota orderan custom" 
+                     data-icon="solar:ink-bottle-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.07 (2).jpeg" alt="Tinta Printer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Nota orderan custom.r</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 20.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-100" data-category="alat-cetak"
+                     data-name="Kalender Dinding 2022 Custom A3 | Kalender Custom | Cetak Kalender Aesthetic Custom | Kalender Foto" 
+                     data-icon="solar:settings-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.07 (3).jpeg" alt="Mesin Press" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Kalender Dinding 2022 Custom A3 | Kalender Custom | Cetak Kalender Aesthetic Custom | Kalender Foto</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 10.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-150" data-category="alat-cetak"
+                     data-name="Kartu nama free box 2 (laminasi doff/glossy)" 
+                     data-icon="solar:scissors-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.08 (1).jpeg" alt="Cutting Sticker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Kartu nama free box 2 (laminasi doff/glossy).
+</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 753</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal" data-category="alat-cetak"
+                     data-name="Botol Minum Tumbler Custom Desain / Tumbler Insert Paper" 
+                     data-icon="solar:adhesive-plaster-2-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.08 (2).jpeg" alt="Mesin Laminating" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Botol Minum Tumbler Custom Desain / Tumbler Insert Paper</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 20.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FINISHING -->
+                <div class="product-card group relative cursor-pointer reveal delay-75" data-category="finishing"
+                     data-name="Y Banner Alumunium 60x160 cm" 
+                     data-icon="solar:adhesive-plaster-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.08 (3).jpeg" alt="Laminating Glossy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Y Banner Alumunium 60x160 cm</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 85.000 - 150.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-100" data-category="finishing"
+                     data-name="Tempel, Stempel Logo, Stempel lunas, stempel nama, stempel tanda tangan, Stempel otomatis" 
+                     data-icon="solar:layers-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.09 (1).jpeg" alt="Laminating Doff" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Tempel, Stempel Logo, Stempel lunas, stempel nama, stempel tanda tangan, Stempel otomatis</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 25.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal delay-150" data-category="finishing"
+                     data-name="Pin Dan Ganji Free Disgn Free Laminasi Glosy / Doff" 
+                     data-icon="solar:book-bookmark-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.09 (2).jpeg" alt="Jilid Spiral" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Pin Dan Ganji Free Disgn Free Laminasi Glosy / Doff</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 3.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal" data-category="finishing"
+                     data-name="Cetak brousur A5 A4 A6 Fullcolour Plyer Bahan AP/MP 120gr/150gr (1 Rim isi 500pcs)" 
+                     data-icon="solar:crop-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.09 (3).jpeg" alt="Potong Kertas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Cetak brousur A5 A4 A6 Fullcolour Plyer Bahan AP/MP 120gr/150gr (1 Rim isi 500pcs)</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 5.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADDITIONAL PRODUCTS -->
+                <div class="product-card group relative cursor-pointer reveal delay-100" data-category="media-cetak"
+                     data-name="Lanyard Custom" 
+                     data-icon="solar:tag-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/lanyard.jpeg" alt="Lanyard Custom" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Lanyard Custom</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 3.500/pcs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group relative cursor-pointer reveal" data-category="media-cetak"
+                     data-name="(50 Pcs) Lem Korea Handsome Super Berkualitas" 
+                     data-icon="solar:display-linear">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)] group-hover:scale-[1.03]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.10 (2).jpeg" alt="Roll Banner" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">(50 Pcs) Lem Korea Handsome Super Berkualitas</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 140.000</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Empty State (jika filter tidak ada hasil) -->
+            <div id="empty-state" class="hidden text-center py-16">
+                <div class="w-24 h-24 mx-auto mb-6 bg-zinc-100 rounded-2xl flex items-center justify-center">
+                    <iconify-icon icon="solar:box-minimalistic-linear" class="text-zinc-400" width="48"></iconify-icon>
+                </div>
+                <h3 class="text-lg font-semibold text-zinc-900 mb-2">Tidak ada produk ditemukan</h3>
+                <p class="text-sm text-zinc-500">Coba pilih kategori lain atau hubungi kami untuk produk custom</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-zinc-100 pt-16 pb-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="images/logo-edsign-ks.png" alt="EdSign Logo" class="h-6 w-6 rounded">
+                        <span class="font-bold text-zinc-900 tracking-tight">EdSign.</span>
+                    </div>
+                    <p class="text-sm text-zinc-500 leading-relaxed max-w-sm mb-6">
+                        Menyediakan layanan cetak digital berkualitas tinggi dengan teknologi terkini. Solusi tepat untuk branding bisnis Anda.
+                    </p>
+                    <div class="flex gap-1">
+                        <!-- CMYK dots decoration -->
+                        <div class="w-2 h-2 rounded-full bg-cyan-400"></div>
+                        <div class="w-2 h-2 rounded-full bg-pink-500"></div>
+                        <div class="w-2 h-2 rounded-full bg-yellow-400"></div>
+                        <div class="w-2 h-2 rounded-full bg-black"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-zinc-900 text-sm mb-4">Menu</h4>
+                    <ul class="space-y-3 text-sm text-zinc-500">
+             <li><a href="index.html" class="hover:text-orange-600 transition-colors">Beranda</a></li>
+                        <li><a href="index.html#services" class="hover:text-orange-600 transition-colors">Layanan</a></li>
+                        <li><a href="katalog.html" class="hover:text-orange-600 transition-colors">Katalog Produk</a></li>
+                        <li><a href="index.html#process" class="hover:text-orange-600 transition-colors">Cara Order</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-zinc-900 text-sm mb-4">Kontak</h4>
+                    <ul class="space-y-3 text-sm text-zinc-500">
+                        <li class="flex items-start gap-2">
+                            <iconify-icon icon="solar:map-point-linear" class="mt-0.5 flex-shrink-0"></iconify-icon>
+                            <span>Jl. Kramat Asem No. 34A<br>Matraman, Jakarta Timur</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <iconify-icon icon="solar:phone-calling-linear"></iconify-icon>
+                            <a href="https://wa.me/6281316165756" class="hover:text-orange-600">+62 813-1616-5756</a>
+                        </li>
+                        <li class="flex items-center gap-3 mt-4">
+                            <a href="https://www.instagram.com/edsignprint" target="_blank" rel="noopener noreferrer" class="h-8 w-8 rounded-full bg-zinc-100 flex items-center justify-center hover:bg-orange-600 hover:text-white transition-all text-zinc-600">
+                                <iconify-icon icon="fa6-brands:instagram" width="14"></iconify-icon>
+                            </a>
+                             <a href="https://wa.me/6281316165756" class="h-8 w-8 rounded-full bg-zinc-100 flex items-center justify-center hover:bg-orange-600 hover:text-white transition-all text-zinc-600">
+                                <iconify-icon icon="fa6-brands:whatsapp" width="14"></iconify-icon>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-zinc-400">
+                <p>&copy; 2026 EdSign Printing. All rights reserved.</p>
+                <p>RPL SMKN 40 Jakarta.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Product -->
+    <div id="modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-zinc-900/50 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+        
+        <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl overflow-hidden relative transform transition-all scale-100">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-6 right-6 z-10 h-10 w-10 rounded-full bg-white/90 hover:bg-white border border-zinc-200 flex items-center justify-center text-zinc-600 hover:text-zinc-900 transition-all shadow-lg">
+                <iconify-icon icon="solar:close-circle-linear" width="24"></iconify-icon>
+            </button>
+
+            <!-- Modal Content: 2 Column Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
+                <!-- Left: Image -->
+                <div class="bg-zinc-50 p-8 md:p-12 flex items-center justify-center">
+                    <div class="w-full aspect-square rounded-2xl overflow-hidden border border-zinc-200 shadow-lg">
+                        <img id="modal-image" src="" alt="Product Image" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- Right: Content -->
+                <div class="p-8 md:p-12 flex flex-col">
+                    <div class="flex-1">
+                        <span id="modal-category" class="text-xs font-bold text-orange-600 uppercase tracking-wider mb-3 block">CATEGORY</span>
+                        <h3 id="modal-title" class="text-3xl font-bold text-zinc-900 tracking-tight mb-4">Product Name</h3>
+                        <p id="modal-price" class="text-2xl font-bold text-zinc-900 mb-6">Mulai Rp 50.000</p>
+
+                        <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-6">
+                            <div class="flex gap-3">
+                                <iconify-icon icon="solar:info-circle-bold" class="text-blue-600 mt-0.5 flex-shrink-0" width="20"></iconify-icon>
+                                <p class="text-sm text-blue-900">Harga dapat berubah tergantung jumlah pesanan (Quantity) dan kompleksitas desain. Konsultasikan untuk penawaran terbaik.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a id="modal-whatsapp" href="#" target="_blank" class="flex items-center justify-center gap-3 w-full px-6 py-4 bg-orange-600 hover:bg-orange-700 text-white text-base font-semibold rounded-xl transition-all shadow-lg">
+                        <iconify-icon icon="solar:bag-3-bold" width="22"></iconify-icon>
+                        <span>Pesan Sekarang di Shopee</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Filter Products Function
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-card');
+            const emptyState = document.getElementById('empty-state');
+            let visibleCount = 0;
+
+            // Update active state pada filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-orange-600', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-zinc-100', 'text-zinc-700');
+            });
+            event.target.classList.add('active', 'bg-orange-600', 'text-white', 'shadow-sm');
+            event.target.classList.remove('bg-zinc-100', 'text-zinc-700');
+
+            // Filter products
+            products.forEach(product => {
+                const productCategory = product.dataset.category;
+                
+                if (category === 'semua') {
+                    product.style.display = 'block';
+                    visibleCount++;
+                } else if (productCategory === category) {
+                    product.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+
+            // Show/hide empty state
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            // Smooth scroll to products
+            window.scrollTo({ top: 400, behavior: 'smooth' });
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('modal');
+        const productCards = document.querySelectorAll('.product-card');
+
+        productCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const name = this.dataset.name;
+                const icon = this.dataset.icon;
+                const category = this.dataset.category;
+                
+                // Get image from product card
+                const imgElement = this.querySelector('img');
+                const imageSrc = imgElement ? imgElement.src : '';
+
+                // Get price from card
+                const priceElement = this.querySelector('.text-xs.font-semibold.text-zinc-900');
+                const price = priceElement ? priceElement.textContent : 'Hubungi Kami';
+
+                // Map category to readable text
+                const categoryNames = {
+                    'digital-a3': 'Print Digital A3+',
+                    'outdoor': 'Print Outdoor',
+                    'indoor': 'Print Indoor',
+                    'media-cetak': 'Media Cetak',
+                    'alat-cetak': 'Alat Cetak',
+                    'finishing': 'Finishing'
+                };
+
+                // Update content
+                document.getElementById('modal-title').textContent = name;
+                document.getElementById('modal-category').textContent = categoryNames[category] || 'Layanan';
+                document.getElementById('modal-image').src = imageSrc;
+                document.getElementById('modal-image').alt = name;
+                document.getElementById('modal-price').textContent = price.includes('Rp') ? price : `Mulai ${price}`;
+                
+                // Link ke Shopee EdSign
+                document.getElementById('modal-whatsapp').href = 'https://s.shopee.co.id/7pnu7Ko7m5?share_channel_code=1';
+
+                // Show
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close on Esc key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+        const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileMenuBackdrop.addEventListener('click', toggleMobileMenu);
+        
+        // Close mobile menu when clicking a link
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Close mobile menu on Esc key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                toggleMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>

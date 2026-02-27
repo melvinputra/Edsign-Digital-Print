@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdSign - Digital Printing Solution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            font-feature-settings: "cv11", "ss01";
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e4e4e7; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4d4d8; }
+
+        /* Subtle Grid Background */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px);
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        }
+
+        /* Fade Up Animation Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Marquee Animation */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-scroll {
+            animation: scroll 40s linear infinite;
+        }
+        .animate-scroll:hover {
+            animation-play-state: paused;
+        }
+
+        /* Video Documentation Styles */
+        video {
+            -webkit-mask-image: -webkit-radial-gradient(white, white);
+            mask-image: radial-gradient(white, white);
+            -webkit-backface-visibility: hidden;
+            -moz-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 antialiased selection:bg-orange-100 selection:text-orange-700">
+
+    <!-- Navbar: Floating Glass Style -->
+    <nav class="fixed top-0 inset-x-0 z-50 flex justify-center pt-6 px-4">
+        <div class="w-full max-w-4xl bg-white/80 backdrop-blur-xl border border-zinc-200/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-full pl-6 pr-2 py-2 flex items-center justify-between transition-all duration-300">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="flex items-center gap-2 text-zinc-900">
+                    <img src="images/logo-edsign-ks.png" alt="EdSign Logo" class="h-8 w-8 rounded-lg">
+                    <span class="font-bold tracking-tight text-lg">EdSign.</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-500">
+                <a href="#about" class="hover:text-zinc-900 transition-colors">About</a>
+                <a href="#services" class="hover:text-zinc-900 transition-colors">Layanan</a>
+                <a href="katalog.html" class="hover:text-zinc-900 transition-colors">Katalog</a>
+                <a href="#dokumentasi" class="hover:text-zinc-900 transition-colors">Dokumentasi</a>
+                <a href="#brand" class="hover:text-zinc-900 transition-colors">Brand</a>
+                <a href="#process" class="hover:text-zinc-900 transition-colors">Cara Order</a>
+            </div>
+
+            <!-- Mobile & Desktop Actions -->
+            <div class="flex items-center gap-2">
+                <!-- CTA Button (Hidden on mobile) -->
+                <a href="https://wa.me/6281316165756" class="hidden sm:flex items-center gap-2 px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium rounded-full transition-all shadow-lg shadow-zinc-200">
+                    <iconify-icon icon="fa6-brands:whatsapp" width="14"></iconify-icon>
+                    <span>Hubungi Kami</span>
+                </a>
+
+                <!-- Hamburger Menu Button (Mobile Only) -->
+                <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-900 transition-colors">
+                    <iconify-icon icon="solar:hamburger-menu-linear" width="20"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 hidden">
+        <div class="absolute inset-0 bg-zinc-900/50 backdrop-blur-sm" id="mobile-menu-backdrop"></div>
+        <div class="absolute top-24 right-4 left-4 bg-white rounded-3xl shadow-2xl border border-zinc-200 overflow-hidden transform transition-all">
+            <div class="p-6">
+                <nav class="flex flex-col gap-1">
+                    <a href="#about" class="mobile-menu-link px-4 py-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 hover:text-orange-600 rounded-xl transition-colors">About</a>
+                    <a href="#services" class="mobile-menu-link px-4 py-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 hover:text-orange-600 rounded-xl transition-colors">Layanan</a>
+                    <a href="katalog.html" class="mobile-menu-link px-4 py-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 hover:text-orange-600 rounded-xl transition-colors">Katalog</a>
+                    <a href="#dokumentasi" class="mobile-menu-link px-4 py-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 hover:text-orange-600 rounded-xl transition-colors">Dokumentasi</a>
+                    <a href="#brand" class="mobile-menu-link px-4 py-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 hover:text-orange-600 rounded-xl transition-colors">Brand</a>
+                    <a href="#process" class="mobile-menu-link px-4 py-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 hover:text-orange-600 rounded-xl transition-colors">Cara Order</a>
+                </nav>
+                <div class="mt-4 pt-4 border-t border-zinc-100">
+                    <a href="https://wa.me/6281316165756" class="flex items-center justify-center gap-2 w-full px-5 py-3 bg-orange-600 hover:bg-orange-700 text-white text-sm font-medium rounded-xl transition-all shadow-lg shadow-orange-600/20">
+                        <iconify-icon icon="fa6-brands:whatsapp" width="18"></iconify-icon>
+                        <span>Hubungi Kami</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 text-center reveal" style="animation-delay: 0.1s;">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-medium mb-6">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
+                </span>
+                Digital Printing Professional
+            </div>
+            
+            <!-- Logo -->
+            <div class="mb-4">
+                <img src="images/logo-edsign-rb.png" alt="EdSign Logo" class="mx-auto h-40 md:h-48 lg:h-56 w-auto">
+            </div>
+            
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900 mb-6 max-w-4xl mx-auto leading-[1.1]">
+                Cetak Ide Anda dengan <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-orange-400">Presisi Tinggi.</span>
+            </h1>
+            
+            <p class="text-lg text-zinc-500 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                Solusi percetakan modern untuk kebutuhan bisnis dan personal. Kualitas premium, pengerjaan cepat, dan hasil yang konsisten.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="katalog.html" class="w-full sm:w-auto px-8 py-3 bg-orange-600 hover:bg-orange-500 text-white rounded-xl text-sm font-medium transition-all shadow-lg shadow-orange-600/20 flex items-center justify-center gap-2 group">
+                    Lihat Katalog
+                    <iconify-icon icon="solar:arrow-right-up-linear" class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></iconify-icon>
+                </a>
+                <a href="https://wa.me/6281316165756" class="w-full sm:w-auto px-8 py-3 bg-white border border-zinc-200 hover:bg-zinc-50 text-zinc-700 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2">
+                    <iconify-icon icon="fa6-brands:whatsapp" width="18"></iconify-icon>
+                    Hubungi Kami
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 border-t border-zinc-200 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                
+                <!-- Left Content -->
+                <div class="reveal" style="animation-delay: 0.2s;">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-600 text-[10px] uppercase tracking-wider font-semibold mb-6">
+                        Tentang Kami
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-zinc-900 mb-6">
+                        Tentang EdSign
+                    </h2>
+                    <div class="space-y-6 text-zinc-500 font-light leading-relaxed text-lg">
+                        <p>
+                            EdSign hadir sebagai mitra digital printing profesional yang mengutamakan kualitas visual dan ketepatan produksi. Kami memahami bahwa setiap cetakan adalah representasi dari brand dan ide Anda.
+                        </p>
+                        <p>
+                            Didukung oleh teknologi mesin terbaru dan tim yang berpengalaman, kami berkomitmen untuk memberikan hasil yang presisi, warna yang akurat, serta pelayanan yang responsif untuk setiap kebutuhan cetak Anda.
+                        </p>
+                    </div>
+                    
+                    
+                </div>
+
+                <!-- Right Cards (Vision & Mission) -->
+                <div class="flex flex-col gap-6 reveal" style="animation-delay: 0.4s;">
+                    <!-- Visi Card -->
+                    <div class="group p-8 rounded-2xl border border-zinc-200 bg-zinc-50/50 hover:bg-white hover:border-orange-200 hover:shadow-lg hover:shadow-orange-900/5 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <iconify-icon icon="solar:eye-linear" width="24" height="24" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <h3 class="text-lg font-semibold text-zinc-900 mb-3 tracking-tight">Visi Kami</h3>
+                        <p class="text-zinc-500 text-sm leading-relaxed">
+                            Menjadi perusahaan percetakan dan merchandise yang terbaik di industri percetakan/printing di Indonesia.
+                        </p>
+                    </div>
+
+                    <!-- Misi Card -->
+                    <div class="group p-8 rounded-2xl border border-zinc-200 bg-zinc-50/50 hover:bg-white hover:border-orange-200 hover:shadow-lg hover:shadow-orange-900/5 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-zinc-100 text-zinc-900 flex items-center justify-center mb-6 group-hover:bg-orange-100 group-hover:text-orange-600 transition-colors duration-300">
+                            <iconify-icon icon="solar:target-linear" width="24" height="24" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <h3 class="text-lg font-semibold text-zinc-900 mb-3 tracking-tight">Misi Kami</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 text-sm text-zinc-500">
+                                <iconify-icon icon="solar:check-circle-linear" class="text-orange-600 mt-0.5 shrink-0"></iconify-icon>
+                                Membangun bisnis percetakan yang memberikan layanan yang secara khusus kepada pelanggan dengan kualitas yang baik, cepat, memuaskan dan disesuaikan dengan kebutuhan spesifik dan keunikan para penguna jasanya serta memastikan seluruh proses berjalan dengan baik.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-zinc-50 border-t border-zinc-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-orange-600 font-semibold text-xs tracking-wider uppercase mb-2 block">Layanan Kami</span>
+                <h2 class="text-3xl font-semibold tracking-tight text-zinc-900">Solusi Cetak Komprehensif</h2>
+            </div>
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Service 1 -->
+                <div class="reveal bg-white p-1 rounded-2xl border border-zinc-200 shadow-sm hover:shadow-md transition-all duration-300 group">
+                    <div class="p-6 h-full rounded-xl bg-gradient-to-b from-white to-zinc-50/50">
+                        <div class="w-full aspect-video rounded-xl overflow-hidden mb-6 group-hover:scale-105 transition-transform duration-300">
+                            <img src="images/fotolayanan/a3.jpg" alt="Digital Printing" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-lg font-semibold text-zinc-900 mb-2 tracking-tight">Digital Printing A3+</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed">
+                            Cetak on-demand cepat. Kartu nama, brosur, stiker label, katalog, dan flyer dengan akurasi warna tajam.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="reveal delay-75 bg-white p-1 rounded-2xl border border-zinc-200 shadow-sm hover:shadow-md transition-all duration-300 group">
+                    <div class="p-6 h-full rounded-xl bg-gradient-to-b from-white to-zinc-50/50">
+                        <div class="w-full aspect-video rounded-xl overflow-hidden mb-6 group-hover:scale-105 transition-transform duration-300">
+                            <img src="images/fotolayanan/foto digital printing.jpeg" alt="Large Format Printing" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-lg font-semibold text-zinc-900 mb-2 tracking-tight">Large Format</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed">
+                            Solusi outdoor dan indoor. Banner, X-Banner, Roll-up, Backlite, dan stiker meteran tahan cuaca.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="reveal delay-100 bg-white p-1 rounded-2xl border border-zinc-200 shadow-sm hover:shadow-md transition-all duration-300 group">
+                    <div class="p-6 h-full rounded-xl bg-gradient-to-b from-white to-zinc-50/50">
+                        <div class="w-full aspect-video rounded-xl overflow-hidden mb-6 group-hover:scale-105 transition-transform duration-300">
+                            <img src="images/fotolayanan/packaging.jpeg" alt="Merchandise & Packaging" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-lg font-semibold text-zinc-900 mb-2 tracking-tight">Merchandise & Pack</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed">
+                            Branding produk Anda. Label kemasan, tumbler, ID Card, Mug, dan souvenir eksklusif perusahaan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="reveal delay-150 bg-white p-1 rounded-2xl border border-zinc-200 shadow-sm hover:shadow-md transition-all duration-300 group">
+                    <div class="p-6 h-full rounded-xl bg-gradient-to-b from-white to-zinc-50/50">
+                        <div class="w-full aspect-video rounded-xl overflow-hidden mb-6 group-hover:scale-105 transition-transform duration-300">
+                            <img src="images/fotolayanan/offset.webp" alt="Outdoor Printing" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-lg font-semibold text-zinc-900 mb-2 tracking-tight">Cetak Offset</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed">
+                            Media promosi outdoor. Spanduk, billboard, signboard, neon box, dan papan promosi tahan lama.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Grid -->
+    <section id="catalog" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-10 reveal">
+                <div>
+                    <h2 class="text-2xl font-semibold text-zinc-900 tracking-tight">Katalog Populer</h2>
+                    <p class="text-sm text-zinc-500 mt-2">Pilihan format cetak paling sering digunakan.</p>
+                </div>
+                <a href="katalog.html" class="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-50 hover:bg-zinc-100 text-xs font-medium text-zinc-600 transition-colors border border-zinc-200">
+                    Lihat Semua Produk
+                    <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Product Card 1 -->
+                <div class="product-card group relative cursor-pointer reveal" 
+                     data-name="CUSTOM Shipping Card / Stiker Pengiriman" 
+                     data-icon="solar:card-reciept-linear" 
+                     data-category="media-cetak">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.06 (2).jpeg" alt="CUSTOM Shipping Card" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-zinc-900/40 backdrop-blur-[1px]">
+                            <span class="bg-white text-zinc-900 text-[10px] font-semibold px-3 py-1.5 rounded-full shadow-sm border border-zinc-100 transform translate-y-2 group-hover:translate-y-0 transition-transform">Quick View</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">CUSTOM Shipping Card / Stiker Pengiriman</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 800</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card group relative cursor-pointer reveal delay-75"
+                     data-name="Sticker Label Thankyou Custom" 
+                     data-icon="solar:sticker-circle-linear" 
+                     data-category="indoor">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.05 (1).jpeg" alt="Sticker Label Thankyou" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-zinc-900/40 backdrop-blur-[1px]">
+                            <span class="bg-white text-zinc-900 text-[10px] font-semibold px-3 py-1.5 rounded-full shadow-sm border border-zinc-100 transform translate-y-2 group-hover:translate-y-0 transition-transform">Quick View</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Sticker Label Thankyou Custom</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 12.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card group relative cursor-pointer reveal delay-100"
+                     data-name="Cetak / Print Spanduk murah / Banner Flexy 340gr" 
+                     data-icon="solar:file-text-linear" 
+                     data-category="media-cetak">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.05 (4).jpeg" alt="Cetak Spanduk" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-zinc-900/40 backdrop-blur-[1px]">
+                            <span class="bg-white text-zinc-900 text-[10px] font-semibold px-3 py-1.5 rounded-full shadow-sm border border-zinc-100 transform translate-y-2 group-hover:translate-y-0 transition-transform">Quick View</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Cetak / Print Spanduk murah / Banner Flexy 340gr</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 17.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card group relative cursor-pointer reveal delay-150"
+                     data-name="Cetak Medali Untuk Kelulusan" 
+                     data-icon="solar:roll-linear" 
+                     data-category="outdoor">
+                    <div class="aspect-square bg-zinc-50 rounded-xl border border-zinc-100 overflow-hidden relative mb-3 transition-all group-hover:border-orange-200 group-hover:shadow-[0_0_0_4px_rgba(249,115,22,0.1)]">
+                        <img src="images/fotokatalog/WhatsApp Image 2026-02-19 at 10.18.10.jpeg" alt="Cetak Medali" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-zinc-900/40 backdrop-blur-[1px]">
+                            <span class="bg-white text-zinc-900 text-[10px] font-semibold px-3 py-1.5 rounded-full shadow-sm border border-zinc-100 transform translate-y-2 group-hover:translate-y-0 transition-transform">Quick View</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">Cetak Medali Untuk Kelulusan</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs font-semibold text-zinc-900">Rp 5.000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation Section -->
+    <section id="dokumentasi" class="py-24 bg-zinc-50 border-t border-zinc-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16 reveal">
+                <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-zinc-900 mb-3 md:mb-4">
+                    Dokumentasi Produksi & Hasil Cetak
+                </h2>
+                <p class="text-sm md:text-base text-zinc-500 font-light">
+                    Beberapa dokumentasi proses produksi dan hasil pekerjaan kami yang menjamin kualitas presisi di setiap detailnya.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <!-- Video 1: Custom Pin -->
+                <div class="group relative aspect-square rounded-xl overflow-hidden border border-zinc-200 bg-zinc-900 reveal" style="animation-delay: 0.1s;">
+                    <video 
+                        autoplay 
+                        muted 
+                        loop 
+                        playsinline
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        onloadedmetadata="this.play().catch(e => console.log('Autoplay prevented'))"
+                    >
+                        <source src="videodokum/Cetak Costum Pin 🧷💞 -Py.mp4" type="video/mp4">
+                    </video>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-zinc-900/60 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="text-white text-xs font-medium">Cetak Custom Pin</p>
+                    </div>
+                </div>
+
+                <!-- Video 2: DTF Kaos -->
+                <div class="group relative aspect-square rounded-xl overflow-hidden border border-zinc-200 bg-zinc-900 reveal" style="animation-delay: 0.2s;">
+                    <video 
+                        autoplay 
+                        muted 
+                        loop 
+                        playsinline
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        onloadedmetadata="this.play().catch(e => console.log('Autoplay prevented'))"
+                    >
+                        <source src="videodokum/Costum DTF Kaos -IN.mp4" type="video/mp4">
+                    </video>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-zinc-900/60 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="text-white text-xs font-medium">Custom DTF Kaos</p>
+                    </div>
+                </div>
+
+                <!-- Video 3: Kalender Meja -->
+                <div class="group relative aspect-square rounded-xl overflow-hidden border border-zinc-200 bg-zinc-900 reveal" style="animation-delay: 0.3s;">
+                    <video 
+                        autoplay 
+                        muted 
+                        loop 
+                        playsinline
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        onloadedmetadata="this.play().catch(e => console.log('Autoplay prevented'))"
+                    >
+                        <source src="videodokum/Costum Kalender Meja -AW.mp4" type="video/mp4">
+                    </video>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-zinc-900/60 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="text-white text-xs font-medium">Custom Kalender Meja</p>
+                    </div>
+                </div>
+
+                <!-- Video 4: Spanduk -->
+                <div class="group relative aspect-square rounded-xl overflow-hidden border border-zinc-200 bg-zinc-900 reveal" style="animation-delay: 0.4s;">
+                    <video 
+                        autoplay 
+                        muted 
+                        loop 
+                        playsinline
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        onloadedmetadata="this.play().catch(e => console.log('Autoplay prevented'))"
+                    >
+                        <source src="videodokum/spandukvid.mp4" type="video/mp4">
+                    </video>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-zinc-900/60 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="text-white text-xs font-medium">Cetak Spanduk</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer List Section -->
+    <section id="brand" class="py-16 md:py-24 bg-white border-t border-zinc-200 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 mb-8 md:mb-12 text-center reveal">
+            <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-zinc-900 mb-3 md:mb-4">
+                Dipercaya Oleh Berbagai Brand
+            </h2>
+            <p class="text-xs md:text-sm text-zinc-500">
+                Beberapa klien perusahaan dan brand yang telah bekerja sama dengan EdSign.
+            </p>
+        </div>
+
+        <div class="relative w-full">
+            <!-- Fade Edges for clean look -->
+            <div class="absolute left-0 top-0 bottom-0 w-12 md:w-24 bg-gradient-to-r from-white to-transparent z-10"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-12 md:w-24 bg-gradient-to-l from-white to-transparent z-10"></div>
+
+            <!-- Row 1 -->
+            <div class="flex w-full mb-6 md:mb-8">
+                <div class="flex items-center gap-8 md:gap-12 animate-scroll w-max">
+                    <!-- Logos (Duplicated for seamless loop) -->
+                    <!-- Batch 1 -->
+                    <div class="flex items-center gap-16 md:gap-24 px-6 md:px-10">
+                        <div class="w-56 md:w-72 flex items-center justify-center">
+                            <img src="images/logoklien/herbalife-removebg-preview.png" alt="Herbalife" class="h-44 md:h-52 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/PT_HNI-removebg-preview.png" alt="PT HNI" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/olylife_indonesia-removebg-preview.png" alt="Olylife Indonesia" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/autonic_Indonesia-removebg-preview.png" alt="Autonic Indonesia" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/KKP_kmntrian_kelautn_dn_perikanan-removebg-preview.png" alt="Kementerian Kelautan dan Perikanan" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                    </div>
+                    <!-- Batch 2 (Duplicate) -->
+                    <div class="flex items-center gap-16 md:gap-24 px-6 md:px-10">
+                        <div class="w-56 md:w-72 flex items-center justify-center">
+                            <img src="images/logoklien/herbalife-removebg-preview.png" alt="Herbalife" class="h-44 md:h-52 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/PT_HNI-removebg-preview.png" alt="PT HNI" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/olylife_indonesia-removebg-preview.png" alt="Olylife Indonesia" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/autonic_Indonesia-removebg-preview.png" alt="Autonic Indonesia" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/KKP_kmntrian_kelautn_dn_perikanan-removebg-preview.png" alt="Kementerian Kelautan dan Perikanan" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2 -->
+             <div class="flex w-full">
+                <div class="flex items-center gap-8 md:gap-12 animate-scroll w-max" style="animation-direction: reverse;">
+                     <!-- Batch 1 -->
+                     <div class="flex items-center gap-16 md:gap-24 px-6 md:px-10">
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/eramed-removebg-preview.png" alt="Eramed" class="h-12 md:h-16 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/infokes_Indonesia-removebg-preview.png" alt="Infokes Indonesia" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/PT_ciria_jasa-removebg-preview.png" alt="PT Ciria Jasa" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/tsc_new-removebg-preview.png" alt="PT TSC" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/ptn new.png" alt="PTN" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                    </div>
+                     <!-- Batch 2 (Duplicate) -->
+                     <div class="flex items-center gap-16 md:gap-24 px-6 md:px-10">
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/eramed-removebg-preview.png" alt="Eramed" class="h-12 md:h-16 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/infokes_Indonesia-removebg-preview.png" alt="Infokes Indonesia" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/PT_ciria_jasa-removebg-preview.png" alt="PT Ciria Jasa" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/tsc_new-removebg-preview.png" alt="PT TSC" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                        <div class="w-32 md:w-40 flex items-center justify-center">
+                            <img src="images/logoklien/ptn new.png" alt="PTN" class="h-16 md:h-20 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-all duration-300 cursor-default">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-16 md:py-24 bg-zinc-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 md:w-96 md:h-96 bg-orange-600/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-semibold tracking-tight mb-4 md:mb-6">Siap Mencetak Kebutuhan Anda?</h2>
+                    <p class="text-sm md:text-base text-zinc-400 mb-6 md:mb-8">Konsultasikan kebutuhan cetak Anda dengan tim kami. Proses mudah, cepat, dan transparan.</p>
+                    <div class="flex flex-col sm:flex-row gap-3 md:gap-4">
+                        <a href="https://wa.me/6281316165756" class="px-5 md:px-6 py-2.5 md:py-3 bg-orange-600 hover:bg-orange-500 text-white rounded-xl text-sm font-medium transition-colors inline-flex items-center justify-center gap-2">
+                            <iconify-icon icon="solar:chat-round-dots-bold" width="18"></iconify-icon>
+                            <span class="whitespace-nowrap">Konsultasi via WhatsApp</span>
+                        </a>
+                        <a href="katalog.html" class="px-5 md:px-6 py-2.5 md:py-3 bg-zinc-800 border border-zinc-700 hover:bg-zinc-700 text-white rounded-xl text-sm font-medium transition-colors inline-flex items-center justify-center gap-2">
+                            Lihat Pricelist
+                        </a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 md:gap-4">
+                    <div class="p-4 md:p-6 rounded-2xl bg-zinc-800/50 border border-zinc-700">
+                        <div class="w-8 h-8 rounded-full bg-orange-600/20 text-orange-500 flex items-center justify-center text-sm font-bold mb-2 md:mb-3">1</div>
+                        <h4 class="text-sm md:text-base font-medium text-white mb-1">Konsultasi</h4>
+                        <p class="text-[10px] md:text-xs text-zinc-400">Diskusikan spesifikasi</p>
+                    </div>
+                    <div class="p-4 md:p-6 rounded-2xl bg-zinc-800/50 border border-zinc-700">
+                        <div class="w-8 h-8 rounded-full bg-orange-600/20 text-orange-500 flex items-center justify-center text-sm font-bold mb-2 md:mb-3">2</div>
+                        <h4 class="text-sm md:text-base font-medium text-white mb-1">Upload File</h4>
+                        <p class="text-[10px] md:text-xs text-zinc-400">Kirim desain Anda</p>
+                    </div>
+                    <div class="p-4 md:p-6 rounded-2xl bg-zinc-800/50 border border-zinc-700">
+                        <div class="w-8 h-8 rounded-full bg-orange-600/20 text-orange-500 flex items-center justify-center text-sm font-bold mb-2 md:mb-3">3</div>
+                        <h4 class="text-sm md:text-base font-medium text-white mb-1">Produksi</h4>
+                        <p class="text-[10px] md:text-xs text-zinc-400">Proses cetak & QC</p>
+                    </div>
+                    <div class="p-4 md:p-6 rounded-2xl bg-zinc-800/50 border border-zinc-700">
+                        <div class="w-8 h-8 rounded-full bg-orange-600/20 text-orange-500 flex items-center justify-center text-sm font-bold mb-2 md:mb-3">4</div>
+                        <h4 class="text-sm md:text-base font-medium text-white mb-1">Pengiriman</h4>
+                        <p class="text-[10px] md:text-xs text-zinc-400">Sampai ke lokasi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Footer -->
+    <footer class="bg-white border-t border-zinc-100 pt-16 pb-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="images/logo-edsign-ks.png" alt="EdSign Logo" class="h-6 w-6 rounded">
+                        <span class="font-bold text-zinc-900 tracking-tight">EdSign.</span>
+                    </div>
+                    <p class="text-sm text-zinc-500 leading-relaxed max-w-sm mb-6">
+                        Menyediakan layanan cetak digital berkualitas tinggi dengan teknologi terkini. Solusi tepat untuk branding bisnis Anda.
+                    </p>
+                    <div class="flex gap-1">
+                        <!-- CMYK dots decoration -->
+                        <div class="w-2 h-2 rounded-full bg-cyan-400"></div>
+                        <div class="w-2 h-2 rounded-full bg-pink-500"></div>
+                        <div class="w-2 h-2 rounded-full bg-yellow-400"></div>
+                        <div class="w-2 h-2 rounded-full bg-black"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-zinc-900 text-sm mb-4">Menu</h4>
+                    <ul class="space-y-3 text-sm text-zinc-500">
+                        <li><a href="index.html" class="hover:text-orange-600 transition-colors">Beranda</a></li>
+                        <li><a href="index.html#services" class="hover:text-orange-600 transition-colors">Layanan</a></li>
+                        <li><a href="katalog.html" class="hover:text-orange-600 transition-colors">Katalog Produk</a></li>
+                        <li><a href="index.html#process" class="hover:text-orange-600 transition-colors">Cara Order</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-zinc-900 text-sm mb-4">Kontak</h4>
+                    <ul class="space-y-3 text-sm text-zinc-500">
+                        <li class="flex items-start gap-2">
+                            <iconify-icon icon="solar:map-point-linear" class="mt-0.5 flex-shrink-0"></iconify-icon>
+                            <span>Jl. Kramat Asem No. 34A<br>Matraman, Jakarta Timur</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <iconify-icon icon="solar:phone-calling-linear"></iconify-icon>
+                            <a href="https://wa.me/6281316165756" class="hover:text-orange-600">+62 813-1616-5756</a>
+                        </li>
+                        <li class="flex items-center gap-3 mt-4">
+                            <a href="https://www.instagram.com/edsignprint" target="_blank" rel="noopener noreferrer" class="h-8 w-8 rounded-full bg-zinc-100 flex items-center justify-center hover:bg-orange-600 hover:text-white transition-all text-zinc-600">
+                                <iconify-icon icon="fa6-brands:instagram" width="14"></iconify-icon>
+                            </a>
+                             <a href="https://wa.me/6281316165756" class="h-8 w-8 rounded-full bg-zinc-100 flex items-center justify-center hover:bg-orange-600 hover:text-white transition-all text-zinc-600">
+                                <iconify-icon icon="fa6-brands:whatsapp" width="14"></iconify-icon>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-zinc-400">
+                <p>&copy; 2026 EdSign Printing. All rights reserved.</p>
+                <p>RPL SMKN 40 Jakarta.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Product -->
+    <div id="modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-zinc-900/50 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+        
+        <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl overflow-hidden relative transform transition-all scale-100">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-6 right-6 z-10 h-10 w-10 rounded-full bg-white/90 hover:bg-white border border-zinc-200 flex items-center justify-center text-zinc-600 hover:text-zinc-900 transition-all shadow-lg">
+                <iconify-icon icon="solar:close-circle-linear" width="24"></iconify-icon>
+            </button>
+
+            <!-- Modal Content: 2 Column Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
+                <!-- Left: Image -->
+                <div class="bg-zinc-50 p-8 md:p-12 flex items-center justify-center">
+                    <div class="w-full aspect-square rounded-2xl overflow-hidden border border-zinc-200 shadow-lg">
+                        <img id="modal-image" src="" alt="Product Image" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- Right: Content -->
+                <div class="p-8 md:p-12 flex flex-col">
+                    <div class="flex-1">
+                        <span id="modal-category" class="text-xs font-bold text-orange-600 uppercase tracking-wider mb-3 block">CATEGORY</span>
+                        <h3 id="modal-title" class="text-3xl font-bold text-zinc-900 tracking-tight mb-4">Product Name</h3>
+                        <p id="modal-price" class="text-2xl font-bold text-zinc-900 mb-6">Mulai Rp 50.000</p>
+
+                        <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-6">
+                            <div class="flex gap-3">
+                                <iconify-icon icon="solar:info-circle-bold" class="text-blue-600 mt-0.5 flex-shrink-0" width="20"></iconify-icon>
+                                <p class="text-sm text-blue-900">Harga dapat berubah tergantung jumlah pesanan (Quantity) dan kompleksitas desain. Konsultasikan untuk penawaran terbaik.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a id="modal-whatsapp" href="#" target="_blank" class="flex items-center justify-center gap-3 w-full px-6 py-4 bg-orange-600 hover:bg-orange-700 text-white text-base font-semibold rounded-xl transition-all shadow-lg">
+                        <iconify-icon icon="solar:bag-3-bold" width="22"></iconify-icon>
+                        <span>Pesan Sekarang di Shopee</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Modal Logic
+        const modal = document.getElementById('modal');
+        const productCards = document.querySelectorAll('.product-card');
+
+        productCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const name = this.dataset.name;
+                const category = this.dataset.category;
+                const icon = this.dataset.icon;
+                
+                // Get image from product card
+                const imgElement = this.querySelector('img');
+                const imageSrc = imgElement ? imgElement.src : '';
+
+                // Get price from card
+                const priceElement = this.querySelector('.text-xs.font-semibold.text-zinc-900');
+                const price = priceElement ? priceElement.textContent : 'Hubungi Kami';
+
+                // Update content
+                document.getElementById('modal-title').textContent = name;
+                document.getElementById('modal-category').textContent = category;
+                document.getElementById('modal-image').src = imageSrc;
+                document.getElementById('modal-image').alt = name;
+                document.getElementById('modal-price').textContent = price.includes('Rp') ? price : `Mulai ${price}`;
+                
+                // Link ke Shopee EdSign
+                document.getElementById('modal-whatsapp').href = 'https://s.shopee.co.id/7pnu7Ko7m5?share_channel_code=1';
+
+                // Show
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling bg
+            });
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close on Esc key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+        const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileMenuBackdrop.addEventListener('click', toggleMobileMenu);
+        
+        // Close mobile menu when clicking a link
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Close mobile menu on Esc key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                toggleMobileMenu();
+            }
+        });
+
+        // Video Autoplay Enhancement
+        // Ensure videos play on iOS and other browsers
+        document.addEventListener('DOMContentLoaded', function() {
+            const videos = document.querySelectorAll('video[autoplay]');
+            videos.forEach(video => {
+                video.play().catch(error => {
+                    console.log('Autoplay prevented, will retry when visible');
+                });
+                
+                // Play when video enters viewport (for browsers that block autoplay)
+                const playOnScroll = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.play().catch(e => {});
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                playOnScroll.observe(video);
+            });
+        });
+    </script>
+</body>
+</html>
